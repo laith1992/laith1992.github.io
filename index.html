@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laith Alkhawaldeh — Peer-to-peer energy trading research</title>
-  <meta name="description" content="PhD research at the University of Waterloo: letting homes with solar trade energy with their neighbours in real time, without overloading the local grid.">
-  <meta property="og:title" content="Laith Alkhawaldeh: peer-to-peer energy trading research">
-  <meta property="og:description" content="PhD research at the University of Waterloo: homes with solar and batteries trading energy with neighbours in real time, while keeping the grid safe.">
+  <title>Laith Alkhawaldeh — Smart grids, energy management and battery storage</title>
+  <meta name="description" content="Power systems engineer and PhD candidate at the University of Waterloo. Smart grids, energy management systems, battery storage and DER integration. Available for summer 2027 internships and full-time roles from August 2027.">
+  <meta property="og:title" content="Laith Alkhawaldeh: smart grids, energy management and battery storage">
+  <meta property="og:description" content="Power systems engineer and PhD candidate at the University of Waterloo. Available for summer 2027 internships and full-time roles from August 2027.">
   <meta property="og:image" content="https://laith1992.github.io/images/og-card.png">
   <meta property="og:url" content="https://laith1992.github.io/">
   <meta property="og:type" content="website">
@@ -23,136 +23,197 @@
       <nav aria-label="Main">
         <ul class="nav">
           <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="research.html">Research</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="research.html">Projects</a></li>
           <li><a href="publications.html">Publications</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a class="cv-link" href="cv.pdf">CV</a></li>
+          <li><a class="cv-link" href="cv.pdf">Résumé</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <div class="hero-band">
-    <div class="wrap hero">
-      <div class="hero-top">
-        <div class="hero-text">
-          <h1>Letting neighbours trade solar power without overloading the street's wires</h1>
-          <p class="lede">Homes with solar panels and batteries often make more energy than they use. My research lets them sell it directly to nearby homes, in real time, while keeping voltages and cables within safe limits, and records every trade on a tamper-proof ledger.</p>
+  <div class="pro-hero">
+    <div class="wrap pro-hero-grid">
+      <div class="pro-hero-text">
+        <p class="eyebrow">Power Systems Engineer &middot; PhD, University of Waterloo</p>
+        <h1>Smart grids, energy management and battery storage</h1>
+        <p class="lede">I build the software that decides when homes with solar panels and batteries should charge, discharge and trade energy, without overloading the local grid. I also have hands-on experience building power electronics hardware and testing trains for Alstom.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="cv.pdf">Download résumé (PDF)</a>
+          <a class="btn btn-ghost" href="mailto:lalkhawa@uwaterloo.ca">Email me</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/laith-alkhawaldeh-11640027b/">LinkedIn</a>
         </div>
-        <figure class="hero-photo">
-          <img src="images/laith.jpg" width="560" height="700" alt="Laith Alkhawaldeh smiling, seated on a terrace on the University of Waterloo campus.">
-          <figcaption><strong>Laith Alkhawaldeh</strong><br>PhD candidate, University of Waterloo</figcaption>
-        </figure>
       </div>
-
-      <svg class="feeder" viewBox="0 0 960 250" role="img" aria-labelledby="feeder-title feeder-desc">
-        <title id="feeder-title">A neighbourhood feeder with homes trading energy</title>
-        <desc id="feeder-desc">A substation feeds one line that serves five homes. Three homes have solar panels and send energy to their neighbours along the same line.</desc>
-        <circle class="sub" cx="44" cy="62" r="18"/>
-        <circle class="sub" cx="68" cy="62" r="18"/>
-        <text x="20" y="112">Substation</text>
-        <path class="line" d="M86 62 H920 M190 62 V118 M370 62 V118 M550 62 V118 M730 62 V118 M900 62 V118"/>
-        <circle class="glow" cx="190" cy="152" r="46"/>
-        <circle class="glow" cx="550" cy="152" r="46"/>
-        <circle class="glow" cx="900" cy="152" r="46"/>
-        <path class="house" d="M160 150 L190 120 L220 150 V186 H160 Z"/>
-        <rect class="pv" x="172" y="134" width="22" height="6" transform="rotate(-45 183 137)"/>
-        <path class="house" d="M340 150 L370 120 L400 150 V186 H340 Z"/>
-        <path class="house" d="M520 150 L550 120 L580 150 V186 H520 Z"/>
-        <rect class="pv" x="532" y="134" width="22" height="6" transform="rotate(-45 543 137)"/>
-        <path class="house" d="M700 150 L730 120 L760 150 V186 H700 Z"/>
-        <path class="house" d="M870 150 L900 120 L930 150 V186 H870 Z"/>
-        <rect class="pv" x="882" y="134" width="22" height="6" transform="rotate(-45 893 137)"/>
-        <path id="t1" class="trade" d="M200 196 Q280 228 360 196"/>
-        <path id="t2" class="trade" d="M560 196 Q640 228 720 196"/>
-        <path id="t3" class="trade" d="M890 196 Q815 228 740 196"/>
-        <circle class="packet" r="5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#t1"/></animateMotion></circle>
-        <circle class="packet" r="5"><animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite"><mpath href="#t2"/></animateMotion></circle>
-        <circle class="packet" r="5"><animateMotion dur="2.6s" begin="1.6s" repeatCount="indefinite"><mpath href="#t3"/></animateMotion></circle>
-        <text class="label-sell" x="168" y="240">sells</text>
-        <text class="label-buy" x="350" y="240">buys</text>
-        <text class="label-sell" x="528" y="240">sells</text>
-        <text class="label-buy" x="712" y="240">buys</text>
-        <text class="label-sell" x="880" y="240">sells</text>
-        <text x="420" y="30">One feeder, many small sellers and buyers</text>
-      </svg>
-
-      <p class="who">Electrical and Computer Engineering, University of Waterloo. Supervised by Prof. Claudio Cañizares and Prof. Kankar Bhattacharya.</p>
+      <figure class="pro-photo">
+        <img src="images/laith.jpg" width="800" height="1000" alt="Portrait of Laith Alkhawaldeh smiling, in a navy suit and tie, against a white background.">
+      </figure>
+    </div>
+    <div class="wrap">
+      <dl class="facts">
+        <div><dt>Available</dt><dd>Summer 2027 internship<br>Full-time from August 2027</dd></div>
+        <div><dt>Location</dt><dd>Waterloo, Ontario<br>Open to relocation, US and Canada</dd></div>
+        <div><dt>Focus</dt><dd>Smart grids, EMS, battery storage, DER integration</dd></div>
+        <div><dt>Recognition</dt><dd>IEEE Best Student Paper Award, 2025</dd></div>
+      </dl>
     </div>
   </div>
 
   <main class="wrap home-main">
-    <section aria-labelledby="what">
-      <h2 id="what">What the work does</h2>
-      <ul class="points">
+    <section aria-labelledby="bring">
+      <p class="kicker">Capabilities</p>
+      <h2 id="bring">What I bring to an engineering team</h2>
+      <ul class="cards">
         <li>
-          <h3>Trades in real time</h3>
-          <p>Schedules are re-optimized every five minutes, so trading follows actual sunshine and demand instead of a day-old forecast.</p>
+          <h3>Grid modeling and DER integration</h3>
+          <p>Distribution feeder models with voltage and line limits (LinDistFlow), checked against full AC power flow on IEEE 15-, 33- and 141-bus feeders. Load-flow, short-circuit and arc-flash studies in ETAP.</p>
         </li>
         <li>
-          <h3>Keeps the grid safe</h3>
-          <p>Each trade is checked against voltage and cable limits on standard 15-, 33- and 141-bus distribution feeders, and the model is validated with full AC power flow.</p>
+          <h3>Energy management systems</h3>
+          <p>A real-time model predictive control EMS that re-plans a whole community every five minutes. I tested it from 4 to 100 homes, with Python, Gurobi and Pyomo.</p>
         </li>
         <li>
-          <h3>No central controller needed</h3>
-          <p>Homes solve their own problem and agree on trades through a distributed method (ADMM) that tunes itself to converge quickly.</p>
+          <h3>Battery storage</h3>
+          <p>Battery dispatch within state-of-charge and power limits. Battery cell models, SOC/SOH estimation and charging control in MATLAB/Simulink.</p>
         </li>
         <li>
-          <h3>Settles trades on a blockchain</h3>
-          <p>Smart contracts record each trade, compare it with the meter reading, and pay or penalize automatically.</p>
+          <h3>Distributed optimization</h3>
+          <p>A self-tuning adaptive ADMM method that coordinates many homes with no central controller. It won the IEEE PES ISGT Asia 2025 Best Student Paper Award.</p>
+        </li>
+        <li>
+          <h3>Power electronics hardware</h3>
+          <p>Built a Level-2 EV charger prototype, from the PCB to the microcontroller code, and tested it on a real battery. Also built an off-grid solar inverter with a clean 120&nbsp;V, 60&nbsp;Hz output.</p>
+        </li>
+        <li>
+          <h3>Software and blockchain</h3>
+          <p>Solidity smart contracts on Hyperledger Besu that verify and settle energy trades. Python and MATLAB dashboards for exploring results.</p>
         </li>
       </ul>
     </section>
 
-    <section aria-labelledby="path">
-      <h2 id="path">From power electronics to smart grids</h2>
-      <p class="prose">Hands-on hardware and industry work came first; it shapes how I think about what a real grid can do.</p>
-      <ol class="path">
-        <li><span class="when">2014</span><span class="what">BSc, Electrical Power Engineering</span><span class="where">Tafila Technical University, Jordan. Ranked first in class.</span></li>
-        <li><span class="when">2015 to 2019</span><span class="what">Laboratory Instructor</span><span class="where">Al-Hussein Bin Talal University, Jordan.</span></li>
-        <li><span class="when">2019 to 2022</span><span class="what">MASc (2021) and research</span><span class="where">Ontario Tech University. EV chargers and solar inverters, including a <a href="research.html#inverter-prototype">working inverter prototype</a>.</span></li>
-        <li><span class="when">2022 to 2023</span><span class="what">Electrical Services Technician Lead</span><span class="where">Alstom, Toronto. Finch West LRT train testing.</span></li>
-        <li class="now"><span class="when">Now, finishing 2027</span><span class="what">PhD, Electrical and Computer Engineering</span><span class="where">University of Waterloo. Peer-to-peer energy trading.</span></li>
+    <section aria-labelledby="experience" id="experience">
+      <p class="kicker">Experience</p>
+      <h2>Where I have worked</h2>
+      <ol class="jobs">
+        <li>
+          <div class="job-head"><h3>PhD Researcher</h3><span class="job-when">2023 – present</span></div>
+          <p class="job-org">University of Waterloo &middot; Waterloo, ON</p>
+          <ul>
+            <li>Built a real-time MPC energy management system (288 five-minute steps) that schedules home batteries and energy trades, scaling from 4 to 100 homes.</li>
+            <li>Added voltage and line limits on IEEE 15-, 33- and 141-bus feeders, and validated the linear model against full AC power flow.</li>
+            <li>Developed an adaptive ADMM coordination method (Best Student Paper, IEEE PES ISGT Asia 2025).</li>
+            <li>Designed and deployed Solidity smart contracts that verify metered delivery and settle payment in an ERC-20 energy token.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="job-head"><h3>Graduate Teaching Assistant</h3><span class="job-when">2025 – present</span></div>
+          <p class="job-org">University of Waterloo &middot; Waterloo, ON</p>
+          <ul>
+            <li>ECE 467 Power Systems Analysis, Operations and Markets; ECE 298 Instrumentation and Prototyping Laboratory; ECE 198 Project Studio; ECE 140 Linear Circuits.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="job-head"><h3>Electrical Services Technician Lead</h3><span class="job-when">Oct 2022 – Jun 2023</span></div>
+          <p class="job-org">Alstom &middot; North York, ON</p>
+          <ul>
+            <li>Carried out electrical testing and troubleshooting of Finch West LRT trains, including control interfaces, cabling and sensors.</li>
+            <li>Coordinated brake testing and burn-in activities with a multidisciplinary technical team and documented the test findings.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="job-head"><h3>Master's Researcher</h3><span class="job-when">Aug 2019 – Oct 2022</span></div>
+          <p class="job-org">Ontario Tech University &middot; Oshawa, ON</p>
+          <ul>
+            <li>Built battery cell models in MATLAB/Simulink for SOC and SOH estimation and charging control.</li>
+            <li>Designed a 7.6 kW modular Level-2 EV charger (IEEE ECCE 2021) and built a small-scale hardware prototype, from the PCB to the microcontroller code.</li>
+            <li>Developed an enhanced MPPT algorithm for solar inverters, validated in simulation and experiment (IEEE Access, 2021).</li>
+          </ul>
+        </li>
+        <li>
+          <div class="job-head"><h3>Laboratory Instructor</h3><span class="job-when">Aug 2015 – Aug 2019</span></div>
+          <p class="job-org">Al-Hussein Bin Talal University &middot; Ma'an, Jordan</p>
+          <ul>
+            <li>Ran electrical engineering labs; built a four-DC-motor test setup with an H-bridge controller; did power-system studies in ETAP.</li>
+          </ul>
+        </li>
       </ol>
     </section>
 
+    <section aria-labelledby="projects">
+      <p class="kicker">Selected projects</p>
+      <h2 id="projects">Work I can walk you through</h2>
+      <ul class="proj">
+        <li><a href="research.html#stage-2">
+          <img src="images/house-power-profile.png" width="1280" height="612" loading="lazy" alt="">
+          <span class="proj-body"><b>Real-time energy management for 100 homes</b><span>MPC re-plans home batteries and trades every five minutes.</span></span></a></li>
+        <li><a href="research.html#stage-3">
+          <img src="images/network-model.png" width="1536" height="1024" loading="lazy" alt="">
+          <span class="proj-body"><b>Grid-aware DER coordination</b><span>Voltage and line limits on IEEE feeders, validated with AC power flow.</span></span></a></li>
+        <li><a href="research.html#stage-4">
+          <img src="images/settlement-system.png" width="1600" height="900" loading="lazy" alt="">
+          <span class="proj-body"><b>Blockchain settlement of energy trades</b><span>Smart contracts verify delivery and pay automatically.</span></span></a></li>
+        <li><a href="research.html#inverter-prototype">
+          <img src="images/inverter-hardware.jpg" width="759" height="212" loading="lazy" alt="">
+          <span class="proj-body"><b>Off-grid solar inverter prototype</b><span>Bench-built single-phase inverter, 120&nbsp;V and 60&nbsp;Hz output.</span></span></a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills">
+      <p class="kicker">Skills</p>
+      <h2 id="skills">Tools and methods</h2>
+      <div class="skills">
+        <div><h3>Power systems</h3><ul class="chips"><li>Power flow and OPF</li><li>LinDistFlow</li><li>AC-OPF (SOCP)</li><li>DER integration</li><li>Short circuit</li><li>Arc flash</li><li>ETAP</li></ul></div>
+        <div><h3>Optimization and control</h3><ul class="chips"><li>Model predictive control</li><li>ADMM</li><li>Mixed-integer programming</li><li>Gurobi</li><li>Pyomo</li><li>cvxpy</li></ul></div>
+        <div><h3>Batteries and power electronics</h3><ul class="chips"><li>Battery modeling</li><li>SOC/SOH estimation</li><li>EV charging</li><li>MPPT</li><li>PSIM</li><li>PCB design</li><li>Microcontrollers</li></ul></div>
+        <div><h3>Software</h3><ul class="chips"><li>Python</li><li>MATLAB/Simulink</li><li>Plotly Dash</li><li>Streamlit</li><li>Solidity</li><li>Hardhat</li><li>Hyperledger Besu</li><li>Git</li></ul></div>
+      </div>
+    </section>
+
     <section aria-labelledby="recognition">
-      <h2 id="recognition">Recognition</h2>
-      <p class="award"><strong>Best Student Paper Award</strong>, IEEE PES ISGT Asia 2025, Guangzhou, China, for <em>Adaptive ADMM for Distributed Peer-to-Peer Energy Trading</em>, with Prof. Claudio Cañizares and Prof. Kankar Bhattacharya. <a href="https://uwaterloo.ca/electrical-computer-engineering/news/electrical-and-computer-engineering-phd-student-laith">Read the University of Waterloo news story</a></p>
+      <p class="kicker">Recognition</p>
+      <h2 id="recognition">Awards and education</h2>
+      <div class="split">
+        <div>
+          <p class="award"><strong>Best Student Paper Award</strong>, IEEE PES ISGT Asia 2025, Guangzhou, China. <a href="https://uwaterloo.ca/electrical-computer-engineering/news/electrical-and-computer-engineering-phd-student-laith">University of Waterloo news story</a></p>
+          <ul class="honours">
+            <li><strong>Elected Graduate Student Senator</strong>, University of Waterloo Senate, term ending August 2027. <a href="docs/senate-service-letter-2026.pdf">Service letter (PDF)</a></li>
+            <li><strong>Google Project Management Professional Certificate</strong>, 2023.</li>
+            <li><strong>Graduate scholarship</strong>, Al-Hussein Bin Talal University, Jordan.</li>
+          </ul>
+        </div>
+        <ul class="edu">
+          <li><b>PhD, Electrical and Computer Engineering</b><span>University of Waterloo &middot; expected August 2027</span></li>
+          <li><b>MASc, Electrical and Computer Engineering</b><span>Ontario Tech University &middot; 2021</span></li>
+          <li><b>BSc, Electrical Power Engineering</b><span>Tafila Technical University, Jordan &middot; 2014, ranked first in class</span></li>
+        </ul>
+      </div>
       <div class="gallery">
         <figure>
           <img src="images/isgt-asia-2025.jpg" width="1400" height="788" loading="lazy" alt="Laith and his supervisor standing either side of the IEEE PES ISGT Asia 2025 session programme board in Guangzhou.">
-          <figcaption>With my supervisor at IEEE PES ISGT Asia 2025 in Guangzhou, where the paper was presented.</figcaption>
+          <figcaption>Presenting at IEEE PES ISGT Asia 2025 in Guangzhou.</figcaption>
         </figure>
         <figure>
           <img src="images/award-certificate.jpg" width="990" height="933" loading="lazy" alt="IEEE certificate awarding Best Student Paper to Laith Alkhawaldeh, Claudio A. Cañizares and Kankar Bhattacharya, ISGT Asia 2025, Oct. 31 to Nov. 2, Guangzhou.">
-          <figcaption>The Best Student Paper certificate, ISGT Asia 2025.</figcaption>
+          <figcaption>Best Student Paper certificate.</figcaption>
         </figure>
       </div>
-      <ul class="honours">
-        <li><strong>Graduate scholarship</strong> from Al-Hussein Bin Talal University, Jordan, for PhD studies at the University of Waterloo.</li>
-        <li><strong>Ranked first</strong> among graduating students in Electrical Power Engineering, Tafila Technical University, 2014.</li>
-      </ul>
     </section>
 
-    <section aria-labelledby="teaching">
-      <h2 id="teaching">Teaching</h2>
-      <ul class="honours">
-        <li><strong>Graduate Teaching Assistant</strong>, University of Waterloo: ECE 140, ECE 198, ECE 298 and ECE 467.</li>
-        <li><strong>Laboratory Instructor</strong>, Al-Hussein Bin Talal University, Jordan, 2015 to 2019.</li>
-        <li><strong>Teaching videos in Arabic</strong> on electrical machines lab experiments and an Arduino course, on my <a href="https://www.youtube.com/@laithbasem1">YouTube channel</a>.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="service">
-      <h2 id="service">University service</h2>
-      <p class="prose">Elected graduate student senator on the <a href="https://uwaterloo.ca/secretariat/governing-bodies/senate">University of Waterloo Senate</a>, current term ending August 31, 2027. In 2025–2026 I also sat on the Senate Planning and Finance Committee and took part in joint meetings of the Board of Governors and Senate. <a href="docs/senate-service-letter-2026.pdf">Senate service letter, July 2026 (PDF)</a></p>
-      <p><a href="research.html">See how the research fits together</a></p>
+    <section class="cta-band" aria-labelledby="hire">
+      <h2 id="hire">Hiring for smart grid, EMS or battery storage roles?</h2>
+      <p>I'm available for a summer 2027 internship and full-time from August 2027, in the US or Canada.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="cv.pdf">Download résumé</a>
+        <a class="btn btn-light" href="mailto:lalkhawa@uwaterloo.ca">lalkhawa@uwaterloo.ca</a>
+      </div>
     </section>
   </main>
 
   <footer class="site-foot">
-    <div class="wrap">Laith Alkhawaldeh, University of Waterloo. Built with plain HTML and hosted on GitHub Pages.</div>
+    <div class="wrap foot-row">
+      <span>© 2026 Laith Alkhawaldeh</span>
+      <span><a href="mailto:lalkhawa@uwaterloo.ca">Email</a> · <a href="https://www.linkedin.com/in/laith-alkhawaldeh-11640027b/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=9zYAplsAAAAJ&amp;hl=en">Google Scholar</a> · <a href="cv.pdf">Résumé</a></span>
+    </div>
   </footer>
 </body>
 </html>

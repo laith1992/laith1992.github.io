@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research — Laith Alkhawaldeh</title>
+  <title>Projects — Laith Alkhawaldeh</title>
   <meta name="description" content="Four stages of PhD research on peer-to-peer energy trading: day-ahead market, real-time MPC, network and AC validation, and blockchain settlement.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,18 +17,20 @@
       <nav aria-label="Main">
         <ul class="nav">
           <li><a href="index.html">Home</a></li>
-          <li><a href="research.html" aria-current="page">Research</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="research.html" aria-current="page">Projects</a></li>
           <li><a href="publications.html">Publications</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a class="cv-link" href="cv.pdf">CV</a></li>
+          <li><a class="cv-link" href="cv.pdf">Résumé</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <h1>Research</h1>
-    <p class="lede">The work is built in four stages. Each one keeps the model from the stage before and adds what a real distribution grid needs next.</p>
+    <p class="kicker">Projects</p>
+    <h1>Projects</h1>
+    <p class="lede">An energy management framework for homes with solar and batteries, built in four stages, plus earlier hardware work. Each stage keeps the stage before and adds what a real distribution grid needs next.</p>
 
     <ul class="overview" aria-label="Stages">
       <li><a href="#stage-1"><b>Day-ahead market</b><span>Homes agree on tomorrow's trades without a central controller.</span></a></li>
@@ -41,6 +43,7 @@
       <li class="stage" id="stage-1">
         <h2>A day-ahead market solved by the homes themselves</h2>
         <span class="status"><b>Published</b>, IEEE PES ISGT-Asia 2025, Best Student Paper Award</span>
+        <p class="tools"><b>Tools:</b> Python, Pyomo, Gurobi, ADMM, dual decomposition</p>
         <p>Four homes with solar panels and batteries plan the next day's trades. I solved the same market three ways: with one central optimizer, with dual decomposition, and with ADMM, where each home solves its own problem and only shares its trade offers.</p>
         <p>Plain ADMM needs a tuning value (the penalty, rho) chosen by hand, and a poor choice makes it slow or stops it converging. I developed an adaptive version that adjusts the penalty automatically as it runs, so homes reach agreement quickly without manual tuning.</p>
         <figure>
@@ -58,13 +61,16 @@
       <li class="stage" id="stage-2">
         <h2>Real-time trading with model predictive control</h2>
         <span class="status"><b>Submitted</b>, IEEE PES General Meeting 2027</span>
+        <p class="tools"><b>Tools:</b> Python, model predictive control, Gurobi, Pyomo, rolling-horizon simulation</p>
         <p>Forecasts made a day ahead are never exact. In this stage the market is re-solved every five minutes over a rolling look-ahead window, and only the first step is carried out before the next update.</p>
+        <p>The same optimizer schedules each home battery, deciding when to charge and discharge to cut costs, soak up local solar and support the grid, while keeping state of charge and power within limits.</p>
         <p>I compared five coordination models: market only, market with a network usage charge, a central optimizer, ADMM, and adaptive ADMM. The tests also scale the community from 4 homes up to 100.</p>
       </li>
 
       <li class="stage" id="stage-3">
         <h2>Respecting the physical grid</h2>
         <span class="status"><b>Submitted</b>, IEEE PES General Meeting 2027</span>
+        <p class="tools"><b>Tools:</b> LinDistFlow, AC-OPF (SOCP), IEEE 15-, 33- and 141-bus feeders</p>
         <p>Trades share the same cables, so a market that ignores the network can overload lines or push voltages out of range. This stage adds a linearized power-flow model (LinDistFlow) with voltage and cable limits on standard 15-, 33- and 141-bus distribution feeders, and solves it in a distributed way.</p>
         <p>To check that the simplified model is trustworthy, I compared its results against a full AC power-flow model of the same feeder.</p>
         <figure>
@@ -77,6 +83,7 @@
       <li class="stage" id="stage-4">
         <h2>Blockchain verification and settlement</h2>
         <span class="status"><b>In preparation</b>, IEEE Transactions on Smart Grid</span>
+        <p class="tools"><b>Tools:</b> Solidity, Hardhat, Hyperledger Besu, ERC-20, web3.py, ethers.js</p>
         <p>Neighbours need to trust each other's records. Smart contracts register each agreed trade, compare it with the meter reading, and transfer payment in an energy token, with a penalty when a seller delivers less than promised.</p>
         <p>The settlement runs interval by interval alongside the real-time market, and was tested on the 15-, 33- and 141-bus feeders using a local Ethereum network.</p>
         <figure>
@@ -90,7 +97,9 @@
     <section class="prototype" id="inverter-prototype">
       <h2>Before the PhD: a working off-grid solar inverter</h2>
       <span class="status"><b>Hardware prototype</b>, MASc, Ontario Tech University</span>
-      <p>During my Master's I built a single-phase off-grid inverter on the bench. A solar panel charges a battery, and the inverter turns the battery's DC into 120&nbsp;V, 60&nbsp;Hz AC that an ordinary household load can use.</p>
+        <p class="tools"><b>Tools:</b> Microcontroller, H-bridge switching, toroidal transformer, oscilloscope testing</p>
+      <p>My Master's covered battery cell modeling, state-of-charge and state-of-health estimation, battery charging control, and EV charger and solar inverter design. I also built hardware: a small-scale Level-2 EV charger prototype, from PCB to microcontroller code, tested charging a real battery, and the off-grid inverter shown here.</p>
+      <p>The inverter is a single-phase off-grid design built on the bench. A solar panel charges a battery, and the inverter turns the battery's DC into 120&nbsp;V, 60&nbsp;Hz AC that an ordinary household load can use.</p>
       <p>A microcontroller generates the switching signals for the four switches of the inverter bridge, and a toroidal transformer steps the output up to mains voltage. On the oscilloscope the output is a clean sine wave at 120&nbsp;V RMS and 59.99&nbsp;Hz.</p>
       <figure>
         <img src="images/inverter-hardware.jpg" width="759" height="212" loading="lazy"
@@ -118,7 +127,10 @@
   </main>
 
   <footer class="site-foot">
-    <div class="wrap">Laith Alkhawaldeh, University of Waterloo. Built with plain HTML and hosted on GitHub Pages.</div>
+    <div class="wrap foot-row">
+      <span>© 2026 Laith Alkhawaldeh</span>
+      <span><a href="mailto:lalkhawa@uwaterloo.ca">Email</a> · <a href="https://www.linkedin.com/in/laith-alkhawaldeh-11640027b/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=9zYAplsAAAAJ&amp;hl=en">Google Scholar</a> · <a href="cv.pdf">Résumé</a></span>
+    </div>
   </footer>
 </body>
 </html>
