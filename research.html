@@ -86,6 +86,35 @@
         </figure>
       </li>
     </ol>
+
+    <section class="prototype" id="inverter-prototype">
+      <h2>Before the PhD: a working off-grid solar inverter</h2>
+      <span class="status"><b>Hardware prototype</b>, MASc, Ontario Tech University</span>
+      <p>During my Master's I built a single-phase off-grid inverter on the bench. A solar panel charges a battery, and the inverter turns the battery's DC into 120&nbsp;V, 60&nbsp;Hz AC that an ordinary household load can use.</p>
+      <p>A microcontroller generates the switching signals for the four switches of the inverter bridge, and a toroidal transformer steps the output up to mains voltage. On the oscilloscope the output is a clean sine wave at 120&nbsp;V RMS and 59.99&nbsp;Hz.</p>
+      <figure>
+        <img src="images/inverter-hardware.jpg" width="759" height="212" loading="lazy"
+             alt="Bench photo of the prototype, left to right: a small solar panel and a breadboard load with a fan, a sealed lead-acid battery, the microcontroller and switch driver board labelled The Inverter, and a toroidal transformer.">
+        <figcaption>The bench prototype: solar panel and load, battery, the inverter board, and the output transformer.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/offgrid-block-diagram.jpg" width="816" height="423" loading="lazy"
+             alt="Block diagram of an off-grid PV system: PV array, circuit breaker, charge controller with battery storage, inverter, and a customer service panel feeding AC loads.">
+        <figcaption>How the system fits together: PV array, charge controller and battery, inverter, and the AC loads.</figcaption>
+      </figure>
+      <div class="gallery">
+        <figure>
+          <img src="images/inverter-output-waveform.jpg" width="640" height="336" loading="lazy"
+               alt="Oscilloscope showing a sine wave; the readout gives 332 V peak-to-peak, 120 V cycle RMS and 59.99 Hz.">
+          <figcaption>Measured output: 120&nbsp;V RMS, 59.99&nbsp;Hz.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/inverter-gate-signals.jpg" width="502" height="385" loading="lazy"
+               alt="Three oscilloscope photos of the pulse-width-modulated gate signals driving the inverter switches.">
+          <figcaption>Gate signals for the inverter switches.</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <footer class="site-foot">
