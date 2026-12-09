@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects — Laith Alkhawaldeh</title>
-  <meta name="description" content="Four stages of PhD research on peer-to-peer energy trading: day-ahead market, real-time MPC, network and AC validation, and blockchain settlement.">
+  <meta name="description" content="Projects by Laith Alkhawaldeh: real-time energy management, grid-aware DER coordination, adaptive ADMM, blockchain settlement, and inverter and EV charger hardware prototypes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -30,100 +30,150 @@
   <main class="wrap">
     <p class="kicker">Projects</p>
     <h1>Projects</h1>
-    <p class="lede">An energy management framework for homes with solar and batteries, built in four stages, plus earlier hardware work. Each stage keeps the stage before and adds what a real distribution grid needs next.</p>
+    <p class="lede">Practical engineering work on energy management, grid integration, battery storage and power electronics hardware. Each project lists the problem, what I built, the result and the tools.</p>
 
-    <ul class="overview" aria-label="Stages">
-      <li><a href="#stage-1"><b>Day-ahead market</b><span>Homes agree on tomorrow's trades without a central controller.</span></a></li>
-      <li><a href="#stage-2"><b>Real-time control</b><span>Trades re-planned every five minutes as sun and demand change.</span></a></li>
-      <li><a href="#stage-3"><b>Grid limits</b><span>Voltage and cable limits on real test feeders, checked with AC power flow.</span></a></li>
+    <ul class="overview proj-index" aria-label="Projects on this page">
+      <li><a href="#stage-2"><b>Real-time energy management</b><span>MPC for homes with solar and batteries, 4 to 100 homes.</span></a></li>
+      <li><a href="#stage-3"><b>Grid-aware DER coordination</b><span>Voltage and line limits on IEEE feeders.</span></a></li>
+      <li><a href="#stage-1"><b>Adaptive ADMM</b><span>Self-tuning distributed optimization. Best Student Paper.</span></a></li>
       <li><a href="#stage-4"><b>Blockchain settlement</b><span>Smart contracts verify delivery and pay automatically.</span></a></li>
+      <li><a href="#inverter-prototype"><b>Off-grid inverter</b><span>Bench-built hardware, 120&nbsp;V and 60&nbsp;Hz output.</span></a></li>
+      <li><a href="#ev-charger"><b>EV charger prototype</b><span>Level-2 charger, from PCB to firmware.</span></a></li>
     </ul>
 
-    <ol class="stages">
-      <li class="stage" id="stage-1">
-        <h2>A day-ahead market solved by the homes themselves</h2>
-        <span class="status"><b>Published</b>, IEEE PES ISGT-Asia 2025, Best Student Paper Award</span>
-        <p class="tools"><b>Tools:</b> Python, Pyomo, Gurobi, ADMM, dual decomposition</p>
-        <p>Four homes with solar panels and batteries plan the next day's trades. I solved the same market three ways: with one central optimizer, with dual decomposition, and with ADMM, where each home solves its own problem and only shares its trade offers.</p>
-        <p>Plain ADMM needs a tuning value (the penalty, rho) chosen by hand, and a poor choice makes it slow or stops it converging. I developed an adaptive version that adjusts the penalty automatically as it runs, so homes reach agreement quickly without manual tuning.</p>
+    <article class="case" id="stage-2">
+      <p class="case-num">Project 01 &middot; PhD, University of Waterloo</p>
+      <h2>Real-time energy management for homes with solar and batteries</h2>
+      <ul class="stats"><li><b>5 min</b><span>re-planning interval</span></li><li><b>24 h</b><span>look-ahead, 288 steps a day</span></li><li><b>4 to 100</b><span>homes tested</span></li></ul>
+      <div class="case-grid">
+        <div>
+          <h3>The problem</h3>
+          <p>Forecasts made a day ahead are never exact. Homes with solar and batteries need a controller that keeps adjusting as sunshine and demand change.</p>
+          <h3>What I built</h3>
+          <p>A model predictive control energy management system. Every five minutes it re-plans each home's battery charging, solar use, grid import and export, and trades with neighbours over a 24-hour look-ahead, then applies only the first step. Batteries stay within their state-of-charge and power limits.</p>
+          <h3>The result</h3>
+          <p>I compared five coordination models, from a plain market to adaptive ADMM, and scaled the study from 4 to 100 homes. Neighbours use the midday solar surplus locally instead of exporting it.</p>
+          <p class="tools"><b>Tools:</b> Python, Gurobi, Pyomo, model predictive control</p>
+        </div>
         <figure>
-          <img src="images/house-power-profile.png" width="1280" height="612" loading="lazy"
-               alt="Line chart of one home's power over a day in 15-minute steps. At midday its solar output peaks and most of the surplus is sold to neighbours rather than exported to the grid.">
-          <figcaption>One home over a day. Around midday its solar surplus (purple) is mostly sold to neighbours (red) instead of the grid.</figcaption>
+          <img src="images/community-power-day.png" width="1122" height="521" loading="lazy" alt="Line chart of one day on a 15-bus feeder: grid import is high at night and in the evening, solar peaks at midday, and battery and peer-to-peer trades fill the middle of the day.">
+          <figcaption>One simulated day on a 15-bus feeder: solar covers midday, batteries shift energy, and neighbours trade.</figcaption>
         </figure>
+      </div>
+      <span class="status"><b>Submitted</b> to IEEE PES General Meeting 2027</span>
+    </article>
+
+    <article class="case" id="stage-3">
+      <p class="case-num">Project 02 &middot; PhD, University of Waterloo</p>
+      <h2>Grid-aware DER coordination on real test feeders</h2>
+      <ul class="stats"><li><b>3</b><span>IEEE feeders: 15, 33 and 141 buses</span></li><li><b>0.95 p.u.</b><span>voltage limit held</span></li><li><b>AC</b><span>power flow validation</span></li></ul>
+      <div class="case-grid">
+        <div>
+          <h3>The problem</h3>
+          <p>All trades share the same cables. A market that ignores the network can push voltages out of range or overload lines.</p>
+          <h3>What I built</h3>
+          <p>A linearized power-flow model (LinDistFlow) with voltage and line limits, built into the energy management system and solved in a distributed way on standard 15-, 33- and 141-bus distribution feeders.</p>
+          <h3>The result</h3>
+          <p>With no grid limits, market-only trading pushed the lowest bus voltage below the 0.95 p.u. limit in the evening peak. The grid-aware versions kept every bus inside it. I validated the linear model against a full AC power-flow model (SOCP) of the same feeders.</p>
+          <p class="tools"><b>Tools:</b> LinDistFlow, AC-OPF (SOCP), Python, Pyomo, Gurobi</p>
+        </div>
         <figure>
-          <img src="images/adaptive-admm-convergence.png" width="1000" height="600" loading="lazy"
-               alt="Log-scale chart of primal and dual residuals over about 30 ADMM iterations, both falling by several orders of magnitude.">
-          <figcaption>Adaptive ADMM converging: both errors fall steadily as the homes agree on their trades.</figcaption>
+          <img src="images/min-voltage-day.png" width="1122" height="521" loading="lazy" alt="Line chart of the lowest bus voltage over a day for five coordination models. Market-only cases dip below the 0.95 per-unit lower limit around 8 pm; grid-aware cases stay above it.">
+          <figcaption>Lowest bus voltage over a day: grid-aware coordination keeps every bus above the 0.95 p.u. limit.</figcaption>
         </figure>
-      </li>
+      </div>
+      <span class="status"><b>Submitted</b> to IEEE PES General Meeting 2027</span>
+    </article>
 
-      <li class="stage" id="stage-2">
-        <h2>Real-time trading with model predictive control</h2>
-        <span class="status"><b>Submitted</b>, IEEE PES General Meeting 2027</span>
-        <p class="tools"><b>Tools:</b> Python, model predictive control, Gurobi, Pyomo, rolling-horizon simulation</p>
-        <p>Forecasts made a day ahead are never exact. In this stage the market is re-solved every five minutes over a rolling look-ahead window, and only the first step is carried out before the next update.</p>
-        <p>The same optimizer schedules each home battery, deciding when to charge and discharge to cut costs, soak up local solar and support the grid, while keeping state of charge and power within limits.</p>
-        <p>I compared five coordination models: market only, market with a network usage charge, a central optimizer, ADMM, and adaptive ADMM. The tests also scale the community from 4 homes up to 100.</p>
-      </li>
-
-      <li class="stage" id="stage-3">
-        <h2>Respecting the physical grid</h2>
-        <span class="status"><b>Submitted</b>, IEEE PES General Meeting 2027</span>
-        <p class="tools"><b>Tools:</b> LinDistFlow, AC-OPF (SOCP), IEEE 15-, 33- and 141-bus feeders</p>
-        <p>Trades share the same cables, so a market that ignores the network can overload lines or push voltages out of range. This stage adds a linearized power-flow model (LinDistFlow) with voltage and cable limits on standard 15-, 33- and 141-bus distribution feeders, and solves it in a distributed way.</p>
-        <p>To check that the simplified model is trustworthy, I compared its results against a full AC power-flow model of the same feeder.</p>
+    <article class="case" id="stage-1">
+      <p class="case-num">Project 03 &middot; PhD, University of Waterloo</p>
+      <h2>Self-tuning distributed optimization (adaptive ADMM)</h2>
+      <ul class="stats"><li><b>No</b><span>central controller</span></li><li><b>No</b><span>manual tuning</span></li><li><b>IEEE</b><span>Best Student Paper 2025</span></li></ul>
+      <div class="case-grid">
+        <div>
+          <h3>The problem</h3>
+          <p>Homes want to coordinate without handing their private data to a central operator. The standard method for this, ADMM, needs a tuning value chosen by hand, and a poor choice makes it slow or stops it converging.</p>
+          <h3>What I built</h3>
+          <p>An adaptive ADMM method in which each home solves its own problem and only shares its trade offers. The penalty adjusts itself as the method runs. I benchmarked it against a central optimizer and dual decomposition.</p>
+          <h3>The result</h3>
+          <p>The homes reach agreement quickly with no hand-tuning. The paper won the Best Student Paper Award at IEEE PES ISGT Asia 2025. <a href="https://doi.org/10.1109/ISGTAsia63446.2025.11431487">Read the paper</a></p>
+          <p class="tools"><b>Tools:</b> Python, Pyomo, Gurobi, ADMM, dual decomposition</p>
+        </div>
         <figure>
-          <img src="images/network-model.png" width="1536" height="1024" loading="lazy"
-               alt="Diagram of a radial distribution feeder from the substation to five buses with homes, and the six LinDistFlow equations: power balance, voltage drop, branch limits, voltage limits and reactive-power limits.">
-          <figcaption>The network model: power flows from the substation along the feeder, and every trade must keep branch flows and bus voltages inside their limits.</figcaption>
+          <img src="images/adaptive-admm-convergence.png" width="1000" height="600" loading="lazy" alt="Log-scale chart of primal and dual residuals over about 30 ADMM iterations, both falling by several orders of magnitude.">
+          <figcaption>Both errors fall steadily as the homes agree on their trades.</figcaption>
         </figure>
-      </li>
+      </div>
+      <span class="status"><b>Published</b>, IEEE PES ISGT Asia 2025, Best Student Paper Award</span>
+    </article>
 
-      <li class="stage" id="stage-4">
-        <h2>Blockchain verification and settlement</h2>
-        <span class="status"><b>In preparation</b>, IEEE Transactions on Smart Grid</span>
-        <p class="tools"><b>Tools:</b> Solidity, Hardhat, Hyperledger Besu, ERC-20, web3.py, ethers.js</p>
-        <p>Neighbours need to trust each other's records. Smart contracts register each agreed trade, compare it with the meter reading, and transfer payment in an energy token, with a penalty when a seller delivers less than promised.</p>
-        <p>The settlement runs interval by interval alongside the real-time market, and was tested on the 15-, 33- and 141-bus feeders using a local Ethereum network.</p>
+    <article class="case" id="stage-4">
+      <p class="case-num">Project 04 &middot; PhD, University of Waterloo</p>
+      <h2>Blockchain settlement of energy trades</h2>
+      <ul class="stats"><li><b>ERC-20</b><span>energy token payments</span></li><li><b>Every interval</b><span>settled alongside the optimizer</span></li><li><b>3</b><span>feeders tested</span></li></ul>
+      <div class="case-grid">
+        <div>
+          <h3>The problem</h3>
+          <p>Neighbours trading energy need to trust each other's records and be paid for what they actually delivered.</p>
+          <h3>What I built</h3>
+          <p>Solidity smart contracts that register each agreed trade, compare it with the meter reading, and pay in an ERC-20 energy token, with a penalty when a seller delivers less than promised.</p>
+          <h3>The result</h3>
+          <p>Settlement runs interval by interval alongside the real-time optimizer. I tested it on the 15-, 33- and 141-bus feeders on a local Hyperledger Besu network.</p>
+          <p class="tools"><b>Tools:</b> Solidity, Hardhat, Hyperledger Besu, web3.py, ethers.js</p>
+        </div>
         <figure>
-          <img src="images/settlement-system.png" width="1600" height="900" loading="lazy"
-               alt="Block diagram: an off-chain system where homes and the adaptive ADMM optimizer produce the trade schedule, connected to an on-chain system where the P2PSettlement contract registers, verifies and settles trades and the EnergyToken contract handles payments.">
-          <figcaption>How the parts connect: the optimizer decides the trades off-chain, and the blockchain verifies delivery and settles payment.</figcaption>
+          <img src="images/settlement-system.png" width="1600" height="900" loading="lazy" alt="Block diagram: an off-chain system where homes and the adaptive ADMM optimizer produce the trade schedule, connected to an on-chain system where the P2PSettlement contract registers, verifies and settles trades and the EnergyToken contract handles payments.">
+          <figcaption>The optimizer decides trades off-chain; the blockchain verifies delivery and settles payment.</figcaption>
         </figure>
-      </li>
-    </ol>
+      </div>
+      <span class="status"><b>In preparation</b> for IEEE Transactions on Smart Grid</span>
+    </article>
 
-    <section class="prototype" id="inverter-prototype">
-      <h2>Before the PhD: a working off-grid solar inverter</h2>
-      <span class="status"><b>Hardware prototype</b>, MASc, Ontario Tech University</span>
-        <p class="tools"><b>Tools:</b> Microcontroller, H-bridge switching, toroidal transformer, oscilloscope testing</p>
-      <p>My Master's covered battery cell modeling, state-of-charge and state-of-health estimation, battery charging control, and EV charger and solar inverter design. I also built hardware: a small-scale Level-2 EV charger prototype, from PCB to microcontroller code, tested charging a real battery, and the off-grid inverter shown here.</p>
-      <p>The inverter is a single-phase off-grid design built on the bench. A solar panel charges a battery, and the inverter turns the battery's DC into 120&nbsp;V, 60&nbsp;Hz AC that an ordinary household load can use.</p>
-      <p>A microcontroller generates the switching signals for the four switches of the inverter bridge, and a toroidal transformer steps the output up to mains voltage. On the oscilloscope the output is a clean sine wave at 120&nbsp;V RMS and 59.99&nbsp;Hz.</p>
-      <figure>
-        <img src="images/inverter-hardware.jpg" width="759" height="212" loading="lazy"
-             alt="Bench photo of the prototype, left to right: a small solar panel and a breadboard load with a fan, a sealed lead-acid battery, the microcontroller and switch driver board labelled The Inverter, and a toroidal transformer.">
-        <figcaption>The bench prototype: solar panel and load, battery, the inverter board, and the output transformer.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/offgrid-block-diagram.jpg" width="816" height="423" loading="lazy"
-             alt="Block diagram of an off-grid PV system: PV array, circuit breaker, charge controller with battery storage, inverter, and a customer service panel feeding AC loads.">
-        <figcaption>How the system fits together: PV array, charge controller and battery, inverter, and the AC loads.</figcaption>
-      </figure>
+    <article class="case" id="inverter-prototype">
+      <p class="case-num">Project 05 &middot; MASc, Ontario Tech University</p>
+      <h2>Off-grid solar inverter prototype</h2>
+      <ul class="stats"><li><b>120 V</b><span>RMS output</span></li><li><b>59.99 Hz</b><span>measured frequency</span></li><li><b>Bench</b><span>built and tested</span></li></ul>
+      <div class="case-grid">
+        <div>
+          <h3>The problem</h3>
+          <p>A home with no grid connection needs to turn stored solar energy into normal household AC power.</p>
+          <h3>What I built</h3>
+          <p>A single-phase off-grid inverter. A solar panel charges a battery, a microcontroller drives the four switches of the inverter bridge, and a toroidal transformer steps the output up to mains voltage.</p>
+          <h3>The result</h3>
+          <p>A clean sine wave on the oscilloscope: 120&nbsp;V RMS at 59.99&nbsp;Hz, running a household load.</p>
+          <p class="tools"><b>Tools:</b> Microcontroller, H-bridge switching, transformer design, oscilloscope testing</p>
+        </div>
+        <figure>
+          <img src="images/inverter-hardware.jpg" width="759" height="212" loading="lazy" alt="Bench photo of the prototype, left to right: a small solar panel and a breadboard load with a fan, a sealed lead-acid battery, the microcontroller and switch driver board labelled The Inverter, and a toroidal transformer.">
+          <figcaption>The bench prototype: solar panel and load, battery, inverter board and output transformer.</figcaption>
+        </figure>
+      </div>
       <div class="gallery">
         <figure>
-          <img src="images/inverter-output-waveform.jpg" width="640" height="336" loading="lazy"
-               alt="Oscilloscope showing a sine wave; the readout gives 332 V peak-to-peak, 120 V cycle RMS and 59.99 Hz.">
+          <img src="images/inverter-output-waveform.jpg" width="640" height="336" loading="lazy" alt="Oscilloscope showing a sine wave; the readout gives 332 V peak-to-peak, 120 V cycle RMS and 59.99 Hz.">
           <figcaption>Measured output: 120&nbsp;V RMS, 59.99&nbsp;Hz.</figcaption>
         </figure>
         <figure>
-          <img src="images/inverter-gate-signals.jpg" width="502" height="385" loading="lazy"
-               alt="Three oscilloscope photos of the pulse-width-modulated gate signals driving the inverter switches.">
+          <img src="images/inverter-gate-signals.jpg" width="502" height="385" loading="lazy" alt="Three oscilloscope photos of the pulse-width-modulated gate signals driving the inverter switches.">
           <figcaption>Gate signals for the inverter switches.</figcaption>
         </figure>
       </div>
-    </section>
+    </article>
+
+    <article class="case" id="ev-charger">
+      <p class="case-num">Project 06 &middot; MASc, Ontario Tech University</p>
+      <h2>Level-2 EV charger hardware prototype</h2>
+      <ul class="stats"><li><b>7.6 kW</b><span>modular Level-2 design</span></li><li><b>PCB</b><span>to firmware, built by me</span></li><li><b>Real</b><span>battery charging test</span></li></ul>
+      <div class="case-grid single">
+        <div>
+          <h3>What I built</h3>
+          <p>A 7.6&nbsp;kW modular Level-2 EV charger design, modeled and simulated in MATLAB/Simulink and PSIM and published at IEEE ECCE 2021. I then built a small-scale hardware prototype: I designed the PCB, assembled and soldered the board, and wrote the microcontroller control code.</p>
+          <h3>The result</h3>
+          <p>The prototype charged a real battery. Alongside it, I built battery cell models for state-of-charge and state-of-health estimation, and developed an MPPT algorithm for solar inverters validated in simulation and experiment (IEEE Access, 2021).</p>
+          <p class="tools"><b>Tools:</b> MATLAB/Simulink, PSIM, Autodesk EAGLE, microcontrollers</p>
+        </div>
+      </div>
+    </article>
   </main>
 
   <footer class="site-foot">
